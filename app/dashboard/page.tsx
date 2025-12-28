@@ -1,8 +1,11 @@
+'use client';
+
 import Box from "@mui/material/Box";
+import ImageWithCaption from "@/app/ui/ImageWithCaption";
+import WhatshotIcon from "@mui/icons-material/Whatshot";
+import LaunchIcon from "@mui/icons-material/Launch";
 
 export default function Page() {
-  const items = Array.from({ length: 6 });
-
   return (
     <Box sx={{ px: 2, py: 2 }}>
       <Box
@@ -14,60 +17,25 @@ export default function Page() {
           gap: 2,
         }}
       >
-        {items.map((_, index) => (
-          <Box
-            key={index}
-            sx={{
-              width: 300,
-              height: 300,
-              borderRadius: 1,
-              bgcolor: "#1E1E1E",
-            }}
+        {itemData.map((item) => (
+          <ImageWithCaption
+            key={item.img}
+            src={item.img}
+            alt={item.title}
+            title={item.title}
+            caption={`By ${item.author}`}
+            topActionIcon={<WhatshotIcon />}
+            bottomActionIcon={<LaunchIcon />}
+            onTopActionClick={() => console.log(`Whatshot clicked: ${item.title}`)}
+            onBottomActionClick={() => console.log(`Launch clicked: ${item.title}`)}
+            height={300}
+            width={300}
           />
         ))}
       </Box>
     </Box>
   );
 }
-//---------------------------------------------------------------
-// import ImageList from '@mui/material/ImageList';
-// import ImageListItem from '@mui/material/ImageListItem';
-// import ImageListItemBar from '@mui/material/ImageListItemBar';
-// import ListSubheader from '@mui/material/ListSubheader';
-// import IconButton from '@mui/material/IconButton';
-// import InfoIcon from '@mui/icons-material/Info';
-// import { Box } from '@mui/material';
-
-// export default function Page() {
-//   return (
-//     <Box sx={{ px: 2, py: 2 }}>
-//     <ImageList sx={{ width: 500, height: 450 }}>
-//       {itemData.map((item) => (
-//         <ImageListItem key={item.img}>
-//           <img
-//             srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
-//             src={`${item.img}?w=248&fit=crop&auto=format`}
-//             alt={item.title}
-//             loading="lazy"
-//           />
-//           <ImageListItemBar
-//             title={item.title}
-//             subtitle={item.author}
-//             actionIcon={
-//               <IconButton
-//                 sx={{ color: 'rgba(255, 255, 255, 0.54)' }}
-//                 aria-label={`info about ${item.title}`}
-//               >
-//                 <InfoIcon />
-//               </IconButton>
-//             }
-//           />
-//         </ImageListItem>
-//       ))}
-//     </ImageList>
-//     </Box>
-//   );
-// }
 
 const itemData = [
   {

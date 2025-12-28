@@ -1,23 +1,25 @@
 import * as React from "react";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import List from "@mui/material/List";
 import Toolbar from "@mui/material/Toolbar";
-import BusinessIcon from "@mui/icons-material/Business";
+import EditRoadIcon from '@mui/icons-material/EditRoad';
 import PsychologyIcon from "@mui/icons-material/Psychology";
-import ChildCareIcon from "@mui/icons-material/ChildCare";
-import VideogameAssetIcon from '@mui/icons-material/VideogameAsset';
-import AppsIcon from "@mui/icons-material/Apps";
-import TravelExploreIcon from "@mui/icons-material/TravelExplore";
+import LoyaltyIcon from '@mui/icons-material/Loyalty';
+import GamepadIcon from '@mui/icons-material/Gamepad';
+import VideocamIcon from '@mui/icons-material/Videocam';
 import SchoolIcon from "@mui/icons-material/School";
+import Diversity3Icon from '@mui/icons-material/Diversity3';
 import PublicIcon from "@mui/icons-material/Public";
 import DashboardSidebarContext from "../context/DashboardSidebarContext";
 import { DRAWER_WIDTH, MINI_DRAWER_WIDTH } from "../constants";
 import { getDrawerWidthTransitionMixin } from "../mixins";
 import ListItem from "@mui/material/ListItem";
-
+import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 import ListSubheader from "@mui/material/ListSubheader";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
@@ -93,6 +95,18 @@ export default function DashboardSidebar({
   const hasDrawerTransitions =
     isOverSmViewport && (!disableCollapsibleSidebar || isOverMdViewport);
 
+  const pathname = usePathname();
+
+  const navItems = [
+    { label: "Apps", icon: <GamepadIcon />, href: "/dashboard" },
+    { label: "Notes", icon: <EditRoadIcon />, href: "/dashboard/notes" },
+    { label: "Drive", icon: <SchoolIcon />, href: "/dashboard/drive" },
+    { label: "Study", icon: <Diversity3Icon />, href: "/dashboard/study" },
+    { label: "Media", icon: <VideocamIcon />, href: "/dashboard/media" },
+    { label: "Map", icon: <PublicIcon />, href: "/dashboard/map" },
+    { label: "Store", icon: <LoyaltyIcon />, href: "/dashboard/store" },
+  ];
+
   const getDrawerContent = React.useCallback(
     () => (
       <React.Fragment>
@@ -131,63 +145,34 @@ export default function DashboardSidebar({
               </ListSubheader>
             }
           >
-            <ListItem>
-              <ListItemAvatar>
-                <PsychologyIcon />
-              </ListItemAvatar>
-              <ListItemText primary="Thought" />
-            </ListItem>
-            <ListItem>
-              <ListItemAvatar>
-                <AppsIcon />
-              </ListItemAvatar>
-              <ListItemText primary="Apps" />
-            </ListItem>
-            <ListItem>
-              <ListItemAvatar>
-                <SchoolIcon />
-              </ListItemAvatar>
-              <ListItemText primary="Link Library" secondary="" />
-            </ListItem>
-                        <ListItem>
-              <ListItemAvatar>
-                <VideogameAssetIcon />
-              </ListItemAvatar>
-              <ListItemText primary="Games"/>
-            </ListItem>
-            {/* {["Inbox", "Starred", "Send email", "Drafts"].map((text) => (
-              <ListItem key={text}>
-                <ListItemAvatar>
-                  <BusinessIcon />
-                </ListItemAvatar>
-                <ListItemText
-                  primary="Photos"
-                  secondary="App or Website Link"
-                />
-              </ListItem>
-            ))} */}
-            <ListItem>
-              <ListItemAvatar>
-                <TravelExploreIcon />
-              </ListItemAvatar>
-              <ListItemText
-                primary="Watchdog"
-
-              />
-            </ListItem>
-            <ListItem>
-              <ListItemAvatar>
-                <PublicIcon />
-              </ListItemAvatar>
-              <ListItemText
-                primary="Map"
-              />
-            </ListItem>
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <ListItem key={item.label} disablePadding>
+                  <ListItemButton
+                    component={Link}
+                    href={item.href}
+                    selected={isActive}
+                    sx={{
+                      "&.Mui-selected": {
+                        backgroundColor: "rgba(255, 255, 255, 0.16)",
+                        "&:hover": {
+                          backgroundColor: "rgba(255, 255, 255, 0.24)",
+                        },
+                      },
+                    }}
+                  >
+                    <ListItemAvatar>{item.icon}</ListItemAvatar>
+                    <ListItemText primary={item.label} />
+                  </ListItemButton>
+                </ListItem>
+              );
+            })}
           </List>
         </Box>
       </React.Fragment>
     ),
-    [mini, hasDrawerTransitions, isFullyExpanded, expandedItemIds, "pathname"]
+    [mini, hasDrawerTransitions, isFullyExpanded, expandedItemIds, pathname, navItems]
   );
 
   const getDrawerSharedSx = React.useCallback(

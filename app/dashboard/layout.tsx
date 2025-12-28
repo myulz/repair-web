@@ -60,7 +60,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         logo={
           <Image src="/logospiral.png" alt="spiral" width={39} height={37} />
         }
-        title="Nishae"
+        title="Means"
         menuOpen={isNavigationExpanded}
         onToggleMenu={handleToggleHeaderMenu}
       />
