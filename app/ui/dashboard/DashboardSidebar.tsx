@@ -101,7 +101,7 @@ export default function DashboardSidebar({
     { label: "Apps", icon: <GamepadIcon />, href: "/dashboard" },
     { label: "Notes", icon: <EditRoadIcon />, href: "/dashboard/notes" },
     { label: "Drive", icon: <SchoolIcon />, href: "/dashboard/drive" },
-    { label: "Study", icon: <Diversity3Icon />, href: "/dashboard/study" },
+    { label: "Forums", icon: <Diversity3Icon />, href: "/dashboard/study" },
     { label: "Media", icon: <VideocamIcon />, href: "/dashboard/media" },
     { label: "Map", icon: <PublicIcon />, href: "/dashboard/map" },
     { label: "Store", icon: <LoyaltyIcon />, href: "/dashboard/store" },

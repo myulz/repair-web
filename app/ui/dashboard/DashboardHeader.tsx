@@ -130,7 +130,7 @@ export default function DashboardHeader({
                 color="gold"
                 sx={{ width: "250px", fontWeight: "bolder", borderRadius: 0 }}
               >
-                Johnson Family
+                Thanks, ______
               </Button>
               <IconButton sx={{ color: "white", ml: "10px" }}>
                 <AccountCircleIcon />
