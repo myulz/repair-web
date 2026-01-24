@@ -7,8 +7,11 @@ import * as React from "react";
 import Image from "next/image";
 import { useTheme } from "@mui/material/styles";
 import DashboardSidebar from "../ui/dashboard/DashboardSidebar";
+import { useKeycloak } from "@/app/ui/context/KeycloakContext";
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
+  const { keycloak } = useKeycloak();
 
   const [isDesktopNavigationExpanded, setIsDesktopNavigationExpanded] =
     React.useState(true);
@@ -43,6 +46,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     [setIsNavigationExpanded]
   );
 
+  const handleLogout = React.useCallback(() => {
+    keycloak.logout({
+      redirectUri: window.location.origin,
+    }).catch((err: unknown) => {
+      console.error("Logout failed", err);
+    });
+  }, [keycloak]);
+
   const layoutRef = React.useRef<HTMLDivElement>(null);
 
   return (
@@ -63,6 +74,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         title="Means"
         menuOpen={isNavigationExpanded}
         onToggleMenu={handleToggleHeaderMenu}
+        onLogout={handleLogout}
       />
       <DashboardSidebar
         expanded={isNavigationExpanded}

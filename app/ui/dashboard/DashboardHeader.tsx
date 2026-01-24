@@ -38,6 +38,7 @@ export interface DashboardHeaderProps {
   title?: string;
   menuOpen: boolean;
   onToggleMenu: (open: boolean) => void;
+  onLogout?: () => void;
 }
 
 export default function DashboardHeader({
@@ -45,6 +46,7 @@ export default function DashboardHeader({
   title,
   menuOpen,
   onToggleMenu,
+  onLogout,
 }: DashboardHeaderProps) {
   const theme = useTheme();
 
@@ -135,7 +137,7 @@ export default function DashboardHeader({
               <IconButton sx={{ color: "white", ml: "10px" }}>
                 <AccountCircleIcon />
               </IconButton>
-              <IconButton sx={{ color: "white" }}>
+              <IconButton sx={{ color: "white" }} onClick={onLogout}>
                 <PowerSettingsNewIcon />
               </IconButton>
             </Stack>
