@@ -22,29 +22,39 @@ declare module '@mui/material/Button' {
 
 const theme = createTheme({
   typography: {
-    fontFamily: 'var(--font-roboto)',
+    fontFamily: 'var(--font-source-sans)',
+    h1: { fontFamily: 'var(--font-playfair)' },
+    h2: { fontFamily: 'var(--font-playfair)' },
+    h3: { fontFamily: 'var(--font-playfair)' },
+    h4: { fontFamily: 'var(--font-playfair)' },
+    h5: { fontFamily: 'var(--font-playfair)' },
+    h6: { fontFamily: 'var(--font-playfair)' },
   },
   palette: {
+    mode: 'dark',
     gold: {
-      main: '#ffc500',
-      light: '#ffc500',
-      dark: '#ffc500',
-      contrastText: '#242105',
+      main: '#ffc800',
+      light: '#ffd54f',
+      dark: '#e6a800',
+      contrastText: '#0a0a0a',
     },
     background: {
-      paper: '#fff',
+      default: '#0a0a0a',
+      paper: '#141414',
     },
     text: {
-      primary: '#173A5E',
-      secondary: 'rgba(255, 255, 255, 0.8)',
+      primary: '#f9f9f9',
+      secondary: 'rgba(255, 255, 255, 0.64)',
     },
     action: {
-      active: '#001E3C',
+      active: '#ffc800',
     },
     primary: {
-      main: '#fff',
+      main: '#ffc800',
+      contrastText: '#0a0a0a',
     },
-  }
+    divider: 'rgba(255, 255, 255, 0.12)',
+  },
 });
 
 export default theme;

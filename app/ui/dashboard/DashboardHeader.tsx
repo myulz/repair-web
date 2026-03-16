@@ -17,10 +17,12 @@ const AppBar = styled(MuiAppBar)(({ theme }) => ({
   borderWidth: 0,
   borderBottomWidth: 1,
   borderStyle: "solid",
-  borderColor: "rgba(255, 255, 255, 0.28)",
+  borderColor: "rgba(255, 255, 255, 0.12)",
   boxShadow: "none",
   zIndex: theme.zIndex.drawer + 1,
-  backgroundColor: "#422203",
+  backgroundColor: "rgba(10, 10, 10, 0.92)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
 }));
 
 const LogoContainer = styled("div")({
@@ -107,11 +109,13 @@ export default function DashboardHeader({
                 <Typography
                   variant="h6"
                   sx={{
-                    color: (theme.vars ?? theme).palette.primary.main,
+                    color: (theme.vars ?? theme).palette.gold.main,
                     fontWeight: "700",
                     ml: 1,
                     whiteSpace: "nowrap",
                     lineHeight: 1,
+                    fontFamily: 'var(--font-playfair)',
+                    letterSpacing: '0.02em',
                   }}
                 >
                   {title}

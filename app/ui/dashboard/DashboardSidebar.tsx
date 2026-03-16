@@ -155,9 +155,11 @@ export default function DashboardSidebar({
                     selected={isActive}
                     sx={{
                       "&.Mui-selected": {
-                        backgroundColor: "rgba(255, 255, 255, 0.16)",
+                        backgroundColor: "rgba(255, 200, 0, 0.12)",
+                        color: "#ffc800",
+                        "& .MuiSvgIcon-root": { color: "#ffc800" },
                         "&:hover": {
-                          backgroundColor: "rgba(255, 255, 255, 0.24)",
+                          backgroundColor: "rgba(255, 200, 0, 0.2)",
                         },
                       },
                     }}
