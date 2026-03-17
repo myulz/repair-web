@@ -135,13 +135,12 @@ export default function DashboardSidebar({
               width: "300px",
               bgcolor: "1E1E1E",
               [`& .MuiListSubheader-root `]: {
-                backgroundColor: "#1E1E1E",
+                backgroundColor: "#141414",
                 color: "rgba(255, 255, 255, 0.64)",
               },
             }}
             subheader={
-              <ListSubheader component="div" id="nested-list-subheader">
-                Site Directory
+              <ListSubheader sx={{mt: 2}} component="div" id="nested-list-subheader">
               </ListSubheader>
             }
           >
@@ -155,9 +154,11 @@ export default function DashboardSidebar({
                     selected={isActive}
                     sx={{
                       "&.Mui-selected": {
-                        backgroundColor: "rgba(255, 255, 255, 0.16)",
+                        backgroundColor: "rgba(255, 200, 0, 0.12)",
+                        color: "#ffc800",
+                        "& .MuiSvgIcon-root": { color: "#ffc800" },
                         "&:hover": {
-                          backgroundColor: "rgba(255, 255, 255, 0.24)",
+                          backgroundColor: "rgba(255, 200, 0, 0.2)",
                         },
                       },
                     }}
@@ -190,7 +191,7 @@ export default function DashboardSidebar({
           width: drawerWidth,
           boxSizing: "border-box",
           backgroundImage: "none",
-          backgroundColor: "#1E1E1E",
+          backgroundColor: "#141414",
           ...getDrawerWidthTransitionMixin(expanded),
         },
       };
